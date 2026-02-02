@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de Page de Garde PFE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(125deg, #4c1d95 0%, #7c3aed 25%, #db2777 50%, #f59e0b 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        .hidden-section { display: none; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Navigation -->
+    <nav class="p-6 flex justify-center space-x-4">
+        <button onclick="showSection('home')" class="bg-white/20 hover:bg-white/40 text-white px-6 py-2 rounded-full font-medium transition backdrop-blur-md border border-white/30">Accueil</button>
+        <button onclick="showSection('generator')" class="bg-white text-indigo-600 px-6 py-2 rounded-full font-bold shadow-lg transition transform hover:scale-105">Créer mon PFE</button>
+    </nav>
+
+    <!-- section 1 : ACCUEIL -->
+    <section id="home" class="max-w-4xl mx-auto mt-20 text-center text-white p-6 fade-in">
+        <h1 class="text-6xl font-extrabold mb-6 leading-tight">Générez votre rapport de PFE en quelques secondes</h1>
+        <p class="text-xl opacity-90 leading-relaxed max-w-2xl mx-auto">
+            Utilisez notre outil intelligent pour générer instantanément une page de garde professionnelle et structurée pour votre projet de fin d'études.
+        </p>
+        <button onclick="showSection('generator')" class="mt-10 bg-indigo-500 hover:bg-indigo-600 text-white px-10 py-4 rounded-2xl text-lg font-bold shadow-2xl transition">
+            Commencer maintenant <i class="fa-solid fa-arrow-right ml-2"></i>
+        </button>
+    </section>
+
+    <section id="generator" class="hidden-section max-w-4xl mx-auto mt-10 p-4 fade-in">
+        <div class="glass p-8 lg:p-12">
+            <h2 class="text-3xl font-bold text-slate-900 mb-8 text-center">Informations du Projet</h2>
+            
+            <div class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-500 uppercase ml-1">Nom</label>
+                        <input type="text" id="nom" placeholder="Ex: AKKAR" class="w-full p-4 bg-slate-100 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-500 uppercase ml-1">Prénom</label>
+                        <input type="text" id="prenom" placeholder="Ex: MARWA" class="w-full p-4 bg-slate-100 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-500 uppercase ml-1">Filière</label>
+                        <input type="text" id="filiere" placeholder="Ex: Génie Informatique" class="w-full p-4 bg-slate-100 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-500 uppercase ml-1">Établissement</label>
+                        <input type="text" id="etablissement" placeholder="Ex: ENSAO" class="w-full p-4 bg-slate-100 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-slate-500 uppercase ml-1">Sujet du projet</label>
+                    <input type="text" id="sujet" placeholder="Ex: Intelligence Artificielle appliquée à la logistique" class="w-full p-4 bg-slate-100 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-slate-500 uppercase ml-1">Instructions pour l'IA (Prompt)</label>
+                    <textarea id="prompt" rows="4" placeholder="Décrivez le style ou le contenu que vous voulez que l'IA analyse..." 
+                        class="w-full p-4 bg-slate-100 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition"></textarea>
+                </div>
+
+                <div class="pt-6 flex justify-center">
+                    <button id="submitBtn" onclick="generatePDF()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-12 py-4 rounded-2xl text-lg font-bold shadow-xl transition-all transform hover:scale-105 flex items-center gap-3">
+                        <i class="fa-solid fa-file-pdf"></i> Télécharger mon PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function showSection(sectionId) {
+            document.getElementById('home').classList.add('hidden-section');
+            document.getElementById('generator').classList.add('hidden-section');
+            document.getElementById(sectionId).classList.remove('hidden-section');
+        }
+
+        async function generatePDF() {
+            const btn = document.getElementById('submitBtn');
+            
+            const formData = {
+                nom: document.getElementById('nom').value,
+                prenom: document.getElementById('prenom').value,
+                filiere: document.getElementById('filiere').value,
+                etablissement: document.getElementById('etablissement').value,
+                sujet: document.getElementById('sujet').value,
+                prompt: document.getElementById('prompt').value
+            };
+
+            if (!formData.nom || !formData.sujet || !formData.etablissement) {
+                alert("Veuillez remplir les informations obligatoires (Nom, Établissement, Sujet).");
+                return;
+            }
+
+            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Génération en cours...';
+            btn.disabled = true;
+
+            try {
+                const response = await fetch('http://localhost:3000/generate-pdf', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                if (!response.ok) throw new Error("Erreur serveur");
+
+                // Reception du fichier PDF
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                
+                // Creation du lien de telechargement
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Page_Garde_${formData.nom}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                
+                console.log("PDF téléchargé avec succès");
+
+            } catch (error) {
+                console.error("Erreur:", error);
+                alert("Impossible de générer le PDF. Assurez-vous que le serveur (node server.js) est bien lancé dans le terminal.");
+            } finally {
+                btn.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Télécharger mon PDF';
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
